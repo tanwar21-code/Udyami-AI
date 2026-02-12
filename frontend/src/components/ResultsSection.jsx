@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { jsPDF } from 'jspdf';
 import ShareButton from './ShareButton';
 import './ResultsSection.css';
 
@@ -14,6 +15,85 @@ function ResultsSection({ data, onReset }) {
   const getRiskClass = (level) => {
     const map = { Low: 'low', Medium: 'medium', High: 'high' };
     return map[level] || 'high';
+  };
+
+  const handleDownloadPDF = () => {
+    const doc = new jsPDF();
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const margin = 20;
+    const maxWidth = pageWidth - margin * 2;
+    let y = 20;
+
+    const addLine = (text, fontSize = 11, bold = false) => {
+      doc.setFontSize(fontSize);
+      doc.setFont('helvetica', bold ? 'bold' : 'normal');
+      const lines = doc.splitTextToSize(text, maxWidth);
+      // Check if we need a new page
+      if (y + lines.length * (fontSize * 0.5) > 280) {
+        doc.addPage();
+        y = 20;
+      }
+      doc.text(lines, margin, y);
+      y += lines.length * (fontSize * 0.5) + 4;
+    };
+
+    const addGap = (gap = 6) => { y += gap; };
+
+    // Header
+    addLine('Udyami AI - Career Analysis Report', 16, true);
+    addLine(`Generated on: ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`, 9);
+    addGap(4);
+    doc.setDrawColor(180);
+    doc.line(margin, y, pageWidth - margin, y);
+    addGap(8);
+
+    // CSI Score
+    addLine('Career Strength Index', 13, true);
+    addLine(`Overall Score: ${data.csi_score} / 100`, 11);
+    addGap(2);
+    addLine('Breakdown:', 11, true);
+    const b = data.csi_breakdown || {};
+    addLine(`  Academic Weight: ${b.academic_weight || 0} / 25`);
+    addLine(`  Coding Strength: ${b.coding_strength || 0} / 25`);
+    addLine(`  Internship & Experience: ${b.internship_weight || 0} / 15`);
+    addLine(`  Skill Alignment: ${b.skill_alignment || 0} / 15`);
+    addLine(`  Portfolio Strength: ${b.portfolio_strength || 0} / 20`);
+    addGap(4);
+
+    // Probability & Risk
+    addLine('Probability of Achieving Goal', 13, true);
+    addLine(`${data.probability_score}%`);
+    addGap(2);
+    addLine('Risk Level', 13, true);
+    addLine(data.risk_level || 'N/A');
+    addGap(4);
+
+    // Brutal Summary
+    addLine('Summary', 13, true);
+    addLine(data.brutal_summary || 'N/A');
+    addGap(4);
+
+    // Skill Gap
+    addLine('Skill Gap Analysis', 13, true);
+    if (data.skill_gap_analysis && data.skill_gap_analysis.length > 0) {
+      data.skill_gap_analysis.forEach((gap, i) => {
+        addLine(`${i + 1}. ${gap}`);
+      });
+    } else {
+      addLine('No skill gaps identified.');
+    }
+    addGap(4);
+
+    // Timeline
+    addLine('Realistic Timeline', 13, true);
+    addLine(data.realistic_timeline || 'N/A');
+    addGap(4);
+
+    // Backup Path
+    addLine('Suggested Backup Path', 13, true);
+    addLine(data.suggested_backup_path || 'N/A');
+
+    doc.save('udyami-career-report.pdf');
   };
 
   const csiTotal =
@@ -206,7 +286,17 @@ function ResultsSection({ data, onReset }) {
             <p className="results__text">{data.suggested_backup_path}</p>
           </div>
 
-          <ShareButton targetRef={resultsRef} />
+          <div className="results__actions">
+            <ShareButton targetRef={resultsRef} />
+            <button className="btn btn--outline results__download-btn" onClick={handleDownloadPDF}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download Report
+            </button>
+          </div>
         </div>
 
         <button className="btn btn--outline btn--full results__reset" onClick={onReset}>
