@@ -1,11 +1,7 @@
-import { useRef } from 'react';
 import { jsPDF } from 'jspdf';
-import ShareButton from './ShareButton';
 import './ResultsSection.css';
 
 function ResultsSection({ data, onReset }) {
-  const resultsRef = useRef(null);
-
   const getProbabilityColor = (score) => {
     if (score >= 60) return 'green';
     if (score >= 30) return 'yellow';
@@ -111,7 +107,7 @@ function ResultsSection({ data, onReset }) {
           <p>The numbers don't lie. Here's where you stand.</p>
         </div>
 
-        <div ref={resultsRef} className="results__content">
+        <div className="results__content">
           {/* ─── CSI Score ─── */}
           <div className="results__card results__csi">
             <div className="results__card-header">
