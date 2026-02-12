@@ -5,7 +5,7 @@ import LoadingScreen from './components/LoadingScreen';
 import ResultsSection from './components/ResultsSection';
 import './App.css';
 
-const API_URL = 'http://localhost:8000';
+const API_URL = 'https://udyami-ai.onrender.com';
 
 function App() {
   const [appState, setAppState] = useState('idle'); // idle | form | loading | results | error
