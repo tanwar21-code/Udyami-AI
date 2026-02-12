@@ -1,3 +1,5 @@
+/* ═══ Loading Screen — Light Green ═══ */
+
 .loading {
   position: fixed;
   top: 0;
@@ -5,31 +7,54 @@
   right: 0;
   bottom: 0;
   z-index: 9999;
-  background: #0A0A0A;
+  background: var(--color-bg);
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: fadeIn 0.3s ease;
+  animation: loadingFadeIn 0.4s var(--ease-out-expo);
+}
+
+@keyframes loadingFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.loading::before {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(27, 122, 61, 0.05) 0%, transparent 70%);
+  filter: blur(80px);
+  animation: loadingGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes loadingGlow {
+  from { transform: scale(0.9); opacity: 0.5; }
+  to { transform: scale(1.1); opacity: 1; }
 }
 
 .loading__inner {
   text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
 .loading__indicator {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 4px;
-  height: 48px;
+  gap: 5px;
+  height: 56px;
   margin-bottom: var(--space-2xl);
 }
 
 .loading__bar {
   width: 4px;
   height: 12px;
-  background: #FFFFFF;
-  border-radius: 2px;
+  background: var(--gradient-accent);
+  border-radius: 3px;
   animation: loadingPulse 1.2s ease-in-out infinite;
 }
 
@@ -39,28 +64,22 @@
 .loading__bar--delay-4 { animation-delay: 0.4s; }
 
 @keyframes loadingPulse {
-  0%, 100% {
-    height: 12px;
-    opacity: 0.4;
-  }
-  50% {
-    height: 40px;
-    opacity: 1;
-  }
+  0%, 100% { height: 12px; opacity: 0.3; }
+  50% { height: 48px; opacity: 1; }
 }
 
 .loading__text {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 600;
-  color: #FFFFFF;
-  letter-spacing: 0.02em;
-  animation: fadeIn 0.5s ease;
+  color: var(--color-text-primary);
+  letter-spacing: 0.01em;
+  animation: fadeIn 0.5s var(--ease-out-expo);
   margin-bottom: var(--space-md);
 }
 
 .loading__subtext {
   font-size: 0.8125rem;
-  color: #666666;
+  color: var(--color-text-muted);
   letter-spacing: 0.02em;
 }

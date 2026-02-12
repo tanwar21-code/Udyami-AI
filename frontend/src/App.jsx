@@ -8,13 +8,19 @@ import './App.css';
 const API_URL = 'http://localhost:8000';
 
 function App() {
-  const [appState, setAppState] = useState('idle'); // idle | loading | results | error
+  const [appState, setAppState] = useState('idle'); // idle | form | loading | results | error
   const [results, setResults] = useState(null);
   const [error, setError] = useState('');
 
-  const scrollToForm = () => {
-    const el = document.getElementById('form-section');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  const goToForm = () => {
+    setAppState('form');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const goToHero = () => {
+    setAppState('idle');
+    setError('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSubmit = async (formData) => {
@@ -36,8 +42,6 @@ function App() {
       const data = await res.json();
       setResults(data);
       setAppState('results');
-
-      // Scroll to results
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       setError(err.message || 'Something went wrong. Please try again.');
@@ -57,7 +61,7 @@ function App() {
       {/* Header */}
       <header className="app__header">
         <div className="container app__header-inner">
-          <div className="app__logo">
+          <div className="app__logo" onClick={handleReset} style={{ cursor: 'pointer' }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 20V10"/>
               <path d="M18 20V4"/>
@@ -65,6 +69,11 @@ function App() {
             </svg>
             <span>Udyamī AI</span>
           </div>
+          {appState === 'form' && (
+            <button className="btn btn--outline" onClick={goToHero} style={{ padding: '8px 20px', fontSize: '0.8125rem' }}>
+              ← Back
+            </button>
+          )}
           {appState === 'results' && (
             <button className="btn btn--outline" onClick={handleReset} style={{ padding: '8px 20px', fontSize: '0.8125rem' }}>
               New Analysis
@@ -76,10 +85,14 @@ function App() {
       {/* Loading Overlay */}
       {appState === 'loading' && <LoadingScreen />}
 
-      {/* Main Content */}
-      {(appState === 'idle' || appState === 'error') && (
-        <>
-          <HeroSection onCtaClick={scrollToForm} />
+      {/* ─── Page: Hero Landing ─── */}
+      {appState === 'idle' && (
+        <HeroSection onCtaClick={goToForm} />
+      )}
+
+      {/* ─── Page: Input Form ─── */}
+      {(appState === 'form' || appState === 'error') && (
+        <div className="page-form animate-page-in">
           <InputForm onSubmit={handleSubmit} />
 
           {appState === 'error' && (
@@ -91,15 +104,16 @@ function App() {
                   <line x1="12" y1="16" x2="12.01" y2="16"/>
                 </svg>
                 <p>{error}</p>
-                <button className="btn btn--outline" onClick={handleReset} style={{ marginTop: '12px', padding: '8px 20px', fontSize: '0.8125rem' }}>
+                <button className="btn btn--outline" onClick={() => setAppState('form')} style={{ marginTop: '12px', padding: '8px 20px', fontSize: '0.8125rem' }}>
                   Try Again
                 </button>
               </div>
             </div>
           )}
-        </>
+        </div>
       )}
 
+      {/* ─── Page: Results ─── */}
       {appState === 'results' && results && (
         <ResultsSection data={results} onReset={handleReset} />
       )}

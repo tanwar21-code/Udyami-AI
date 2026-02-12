@@ -1,11 +1,37 @@
+/* ═══ Share Button — Light Green ═══ */
+
 .share-btn {
   margin-top: var(--space-xl);
   padding: 14px 32px;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   gap: 10px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
 }
 
-.share-btn:hover svg {
-  transform: translateY(2px);
-  transition: transform var(--transition-fast);
+.share-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-accent);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  z-index: -1;
 }
+
+.share-btn:hover {
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 4px 20px rgba(27, 122, 61, 0.15);
+}
+
+.share-btn:hover::before { opacity: 1; }
+
+.share-btn:hover svg { transform: translateY(2px); }
+
+.share-btn svg { transition: transform var(--transition-base); }
