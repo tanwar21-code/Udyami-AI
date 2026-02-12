@@ -1,4 +1,5 @@
 import os
+import threading
 from dotenv import load_dotenv
 from openai import OpenAI
 from models import CareerInput
@@ -8,7 +9,32 @@ from utils import extract_json_from_response, sanitize_analysis
 # Load environment variables
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), ".env.local"))
 
-HF_TOKEN = os.getenv("HF_TOKEN")
+# ─── API Key Pool with Round-Robin ───
+_api_keys = []
+
+_key1 = os.getenv("HF_TOKEN")
+_key2 = os.getenv("HF_TOKEN2")
+
+if _key1 and _key1 != "your_huggingface_token_here":
+    _api_keys.append(_key1)
+if _key2 and _key2 != "your_huggingface_token_here":
+    _api_keys.append(_key2)
+
+_key_index = 0
+_key_lock = threading.Lock()
+
+
+def _get_next_key() -> str:
+    """Thread-safe round-robin key selection."""
+    global _key_index
+    if not _api_keys:
+        raise ValueError(
+            "No HF tokens configured. Add HF_TOKEN and/or HF_TOKEN2 to backend/.env.local"
+        )
+    with _key_lock:
+        key = _api_keys[_key_index % len(_api_keys)]
+        _key_index += 1
+    return key
 
 
 def _build_prompt(data: CareerInput) -> str:
@@ -117,16 +143,14 @@ You MUST respond with ONLY valid JSON in this exact format (no markdown, no expl
 
 
 async def analyze_career(data: CareerInput) -> dict:
-    """Send candidate data to Hugging Face via OpenAI-compatible router and return structured analysis."""
+    """Send candidate data to Hugging Face via OpenAI-compatible router.
+    Uses round-robin key rotation across available API keys."""
 
-    if not HF_TOKEN or HF_TOKEN == "your_huggingface_token_here":
-        raise ValueError(
-            "HF_TOKEN is not set. Add your Hugging Face token to backend/.env.local"
-        )
+    api_key = _get_next_key()
 
     client = OpenAI(
         base_url="https://router.huggingface.co/v1",
-        api_key=HF_TOKEN,
+        api_key=api_key,
     )
 
     prompt = _build_prompt(data)
