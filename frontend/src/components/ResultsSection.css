@@ -1,0 +1,227 @@
+.results {
+  background: var(--color-bg);
+  padding-top: var(--space-3xl);
+  padding-bottom: var(--space-3xl);
+}
+
+.results__header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.results__header h2 {
+  font-family: var(--font-serif);
+  margin-bottom: var(--space-sm);
+}
+
+.results__header p {
+  font-size: 0.9375rem;
+}
+
+.results__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ─── Card Base ─── */
+.results__card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+  animation: slideUp 0.5s ease forwards;
+  opacity: 0;
+}
+
+.results__card:nth-child(1) { animation-delay: 0s; }
+.results__card:nth-child(2) { animation-delay: 0.08s; }
+.results__card:nth-child(3) { animation-delay: 0.16s; }
+.results__card:nth-child(4) { animation-delay: 0.24s; }
+.results__card:nth-child(5) { animation-delay: 0.32s; }
+.results__card:nth-child(6) { animation-delay: 0.40s; }
+
+.results__card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  color: var(--color-text-secondary);
+}
+
+.results__card-header h3 {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+}
+
+/* ─── CSI Score ─── */
+.results__csi-score {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+  padding: var(--space-lg) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.results__csi-number {
+  font-family: var(--font-sans);
+  font-size: 5rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--color-text-primary);
+}
+
+.results__csi-total {
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.results__csi-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.results__bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.results__bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.results__bar-track {
+  height: 8px;
+  background: var(--color-bg-section);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.results__bar-fill {
+  height: 100%;
+  background: var(--color-text-primary);
+  border-radius: 100px;
+  transition: width 1s ease;
+}
+
+/* ─── Probability ─── */
+.results__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.results__probability-score {
+  font-size: 4rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-align: center;
+  margin: var(--space-lg) 0 var(--space-sm);
+}
+
+.results__probability-score--green { color: var(--color-green); }
+.results__probability-score--yellow { color: var(--color-yellow); }
+.results__probability-score--red { color: var(--color-red); }
+
+.results__probability-label {
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+/* ─── Risk ─── */
+.results__risk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.results__risk-badge {
+  font-size: 1.25rem;
+  padding: 10px 28px;
+  margin-top: var(--space-md);
+}
+
+/* ─── Summary ─── */
+.results__summary-text {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--color-text-primary);
+  border-left: 3px solid var(--color-text-primary);
+  padding-left: var(--space-md);
+}
+
+/* ─── Skill Gap ─── */
+.results__gap-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.results__gap-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.results__gap-bullet {
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  background: var(--color-danger);
+  border-radius: 50%;
+  margin-top: 8px;
+}
+
+/* ─── Text Cards ─── */
+.results__text {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+/* ─── Backup ─── */
+.results__backup {
+  border-left: 3px solid var(--color-warning);
+}
+
+/* ─── Reset ─── */
+.results__reset {
+  margin-top: var(--space-xl);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 600px) {
+  .results__row {
+    grid-template-columns: 1fr;
+  }
+
+  .results__csi-number {
+    font-size: 3.5rem;
+  }
+
+  .results__probability-score {
+    font-size: 3rem;
+  }
+}

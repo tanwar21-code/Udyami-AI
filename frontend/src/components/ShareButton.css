@@ -1,0 +1,11 @@
+.share-btn {
+  margin-top: var(--space-xl);
+  padding: 14px 32px;
+  font-size: 0.9375rem;
+  gap: 10px;
+}
+
+.share-btn:hover svg {
+  transform: translateY(2px);
+  transition: transform var(--transition-fast);
+}
