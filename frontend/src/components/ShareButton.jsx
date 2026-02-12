@@ -33,7 +33,7 @@ function ShareButton({ targetRef }) {
         heightLeft -= pageHeight;
       }
 
-      pdf.save('Udyami-AI_Reality_Report.pdf');
+      pdf.save('Udyami_AI_Reality_Report.pdf');
     } catch (err) {
       console.error('PDF generation failed:', err);
     }

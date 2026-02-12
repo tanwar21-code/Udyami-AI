@@ -74,26 +74,45 @@
   color: var(--color-text-primary);
 }
 
-/* ─── Custom Dropdown Wrapper ─── */
-.form__group select {
-  position: relative;
-  background-color: var(--color-bg-input);
+/* Full-width group (spans both grid columns) */
+.form__group--full {
+  grid-column: 1 / -1;
+}
+
+/* Textarea styling */
+.form__textarea {
+  width: 100%;
+  padding: 13px 16px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+  background: var(--color-bg-input);
   border: 1.5px solid var(--color-border);
-  transition:
-    border-color var(--transition-base),
-    box-shadow var(--transition-base),
-    background-color var(--transition-base);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  outline: none;
+  resize: vertical;
+  min-height: 60px;
+  line-height: 1.5;
 }
 
-.form__group select:hover {
-  background-color: #F8F8F8;
-  border-color: #BDBDBD;
+.form__textarea:hover {
+  border-color: #C0C0C0;
 }
 
-.form__group select:focus {
-  background-color: #FFFFFF;
+.form__textarea:focus {
   border-color: var(--color-border-focus);
-  box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.06), 0 2px 8px rgba(0,0,0,0.04);
+  box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.06);
+}
+
+.form__textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* Toggle variant without top border (first in section) */
+.form__toggle-group--first {
+  border-top: none;
+  padding-top: var(--space-sm);
 }
 
 /* ─── Toggle ─── */

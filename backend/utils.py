@@ -42,10 +42,11 @@ def sanitize_analysis(data: dict) -> dict:
     data["probability_score"] = clamp(data.get("probability_score", 0), 0, 100)
 
     breakdown = data.get("csi_breakdown", {})
-    breakdown["academic_weight"] = clamp(breakdown.get("academic_weight", 0), 0, 30)
-    breakdown["coding_strength"] = clamp(breakdown.get("coding_strength", 0), 0, 30)
-    breakdown["internship_weight"] = clamp(breakdown.get("internship_weight", 0), 0, 20)
-    breakdown["skill_alignment"] = clamp(breakdown.get("skill_alignment", 0), 0, 20)
+    breakdown["academic_weight"] = clamp(breakdown.get("academic_weight", 0), 0, 25)
+    breakdown["coding_strength"] = clamp(breakdown.get("coding_strength", 0), 0, 25)
+    breakdown["internship_weight"] = clamp(breakdown.get("internship_weight", 0), 0, 15)
+    breakdown["skill_alignment"] = clamp(breakdown.get("skill_alignment", 0), 0, 15)
+    breakdown["portfolio_strength"] = clamp(breakdown.get("portfolio_strength", 0), 0, 20)
     data["csi_breakdown"] = breakdown
 
     valid_risks = ["Low", "Medium", "High"]

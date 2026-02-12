@@ -51,67 +51,112 @@ LeetCode Profile:
     else:
         leetcode_section = "LeetCode Profile: Not on LeetCode (this itself is a red flag if targeting a tech role)."
 
+    other_platforms = data.other_platforms.strip() if data.other_platforms else "None mentioned"
+    achievements = data.achievements.strip() if data.achievements else "None mentioned"
+    certificates = data.certificates.strip() if data.certificates else "None mentioned"
+    research_papers = data.research_papers.strip() if data.research_papers else "None"
+    projects = data.projects.strip() if data.projects else "None mentioned"
+    open_source = data.open_source_contributions.strip() if data.open_source_contributions else "None"
+    skills = data.skills.strip() if data.skills else "Not specified"
+    experience = data.experience.strip() if data.experience else "No work experience"
+    additional = data.additional_details.strip() if data.additional_details else "None"
+
     prompt = f"""You are a ruthless, data-driven career analyst who operates on cold hard facts about the Indian job market. You have ZERO tolerance for delusion, false hope, or motivational nonsense. You are not a career coach — you are a reality check machine.
 
-Your job: Analyze this candidate's profile and tell them EXACTLY where they stand. No sugarcoating. No "you can do anything if you try hard enough." Just the raw, uncomfortable truth backed by market data.
+Your job: Analyze this candidate's COMPLETE profile and tell them EXACTLY where they stand. No sugarcoating. No "you can do anything if you try hard enough." Just the raw, uncomfortable truth backed by market data.
 
 CANDIDATE PROFILE:
-─────────────────────
-College Type: {data.college_type}
-College Name: {data.college_name}
-College Tier: {data.college_tier}
-Branch: {data.branch}
-CGPA: {data.cgpa}/10
-Skills Level: {data.skills_level}
-Number of Internships: {data.internships}
+═══════════════════════════════════
+ACADEMIC BACKGROUND:
+- College Type: {data.college_type}
+- College Name: {data.college_name}
+- College Tier: {data.college_tier}
+- Branch: {data.branch}
+- CGPA: {data.cgpa}/10
+
+SKILLS & EXPERIENCE:
+- Technical Skills: {skills}
+- Skills Level: {data.skills_level}
+- Number of Internships: {data.internships}
+- Work Experience: {experience}
+
+CODING PROFILES:
 {leetcode_section}
-Career Target:
+- Other Platforms: {other_platforms}
+
+ACHIEVEMENTS & PORTFOLIO:
+- Achievements: {achievements}
+- Certificates: {certificates}
+- Research Papers: {research_papers}
+- Projects: {projects}
+- Open Source Contributions: {open_source}
+
+CAREER TARGET:
 - Target Role: {data.target_role}
 - Target Salary: ₹{data.target_salary:,}/year
 - Timeframe: {data.timeframe}
-─────────────────────
 
-SCORING RULES (follow these STRICTLY):
-1. ACADEMIC WEIGHT (0-30 points):
-   - IIT/BITS Tier 1 + CSE + 8+ CGPA = 25-30
-   - NIT/IIIT Tier 1 + relevant branch + 7.5+ = 18-24
-   - Tier 2 colleges + decent CGPA = 10-17
-   - Tier 3 / unknown colleges = 3-9
-   - Low CGPA (<6.5) from any college = penalty of -3 to -5
-   - Non-CS branch targeting CS role = penalty of -2 to -4
+ADDITIONAL CONTEXT:
+{additional}
+═══════════════════════════════════
 
-2. CODING STRENGTH (0-30 points):
-   - LeetCode rating 2000+ and 500+ problems = 25-30
-   - LeetCode rating 1600-2000 and 300+ problems = 18-24
-   - LeetCode rating 1200-1600 and 150+ problems = 10-17
-   - Below that or no LeetCode = 3-9
-   - No competitive coding at all = 0-5
+SCORING RULES (follow these STRICTLY — total must equal 100):
 
-3. INTERNSHIP WEIGHT (0-20 points):
-   - 2+ internships at recognized companies = 15-20
-   - 1 internship = 8-14
-   - 0 internships = 0-7
+1. ACADEMIC WEIGHT (0-25 points):
+   - IIT/BITS Tier 1 + CSE + 8+ CGPA = 20-25
+   - NIT/IIIT Tier 1 + relevant branch + 7.5+ = 14-19
+   - Tier 2 colleges + decent CGPA = 8-13
+   - Tier 3 / unknown colleges = 2-7
+   - Low CGPA (<6.5) from any college = penalty of -2 to -4
+   - Non-CS branch targeting CS role = penalty of -2 to -3
 
-4. SKILL ALIGNMENT (0-20 points):
-   - Advanced skills matching target role = 15-20
-   - Intermediate skills somewhat related = 8-14
-   - Beginner skills / mismatch = 0-7
+2. CODING STRENGTH (0-25 points):
+   - LeetCode rating 2000+ and 500+ problems = 20-25
+   - LeetCode rating 1600-2000 and 300+ problems = 14-19
+   - LeetCode rating 1200-1600 and 150+ problems = 8-13
+   - Below that or no LeetCode = 2-7
+   - No competitive coding at all = 0-4
+   - Factor in other platforms (CodeForces, HackerRank, etc.) as bonus if strong
+
+3. INTERNSHIP & EXPERIENCE WEIGHT (0-15 points):
+   - 2+ internships at recognized companies or real work experience = 11-15
+   - 1 internship = 6-10
+   - 0 internships and no work experience = 0-5
+
+4. SKILL ALIGNMENT (0-15 points):
+   - Advanced skills directly matching target role = 11-15
+   - Intermediate skills somewhat related = 6-10
+   - Beginner skills / mismatch with target role = 0-5
+   - Factor in specific skills listed and their relevance to the target role
+
+5. PORTFOLIO STRENGTH (0-20 points):
+   - Strong projects + research papers + open source + certs = 16-20
+   - Good projects + some certs or open source = 10-15
+   - Basic projects, no papers/OSS = 5-9
+   - Nothing significant = 0-4
+   - Published research papers in relevant field = significant bonus
+   - Meaningful open source contributions = bonus of 2-4
+   - Relevant industry certifications = bonus of 1-3
+   - Hackathon wins / competition achievements = bonus of 1-3
 
 PROBABILITY CALCULATION:
 - Be BRUTALLY realistic here.
-- A Tier 3 college beginner targeting ₹25 LPA AI Engineer in 1-2 years should get 2-8%.
-- An IIT CSE topper with strong LeetCode targeting SDE at ₹20 LPA in 1-2 years should get 65-85%.
+- A Tier 3 college beginner with no projects targeting ₹25 LPA AI Engineer in 1-2 years should get 2-8%.
+- An IIT CSE topper with strong LeetCode, good projects, and papers targeting SDE at ₹20 LPA should get 65-85%.
 - Most average candidates should fall in the 10-35% range. Do NOT be generous.
+- Having strong projects, research papers, and open source can significantly boost probability for candidates from lower-tier colleges.
 
 BRUTAL SUMMARY RULES:
 - Address the candidate directly. Use "you" language.
 - Point out every weakness mercilessly.
 - If their goal is delusional given their profile, say it plainly.
-- Reference specific numbers from their profile.
+- Reference specific numbers and details from their profile.
 - Compare them to the actual competition they'll face.
 - If their target salary is unrealistic, say by how much.
 - Mention what caliber of candidate typically gets that role at that salary.
-- Keep it to 3-5 hard-hitting sentences. No fluff. No encouragement.
+- Acknowledge strengths if they exist, but don't sugarcoat weaknesses.
+- If they have impressive projects/papers/OSS but weak academics, mention both sides.
+- Keep it to 4-6 hard-hitting sentences. No fluff. No encouragement.
 
 RISK LEVEL:
 - "Low" = realistic goal, strong profile (rare — only for top candidates)
@@ -119,20 +164,22 @@ RISK LEVEL:
 - "High" = currently delusional or near-impossible in the stated timeframe
 
 BACKUP PATH:
-- Suggest a genuinely realistic alternative based on their current profile.
+- Suggest a genuinely realistic alternative based on their COMPLETE current profile.
 - Be specific — not vague advice like "keep learning."
+- Factor in their existing skills, projects, and experience when suggesting alternatives.
 
 You MUST respond with ONLY valid JSON in this exact format (no markdown, no explanation, ONLY the JSON object):
 {{
   "csi_score": <int 0-100>,
   "csi_breakdown": {{
-    "academic_weight": <int 0-30>,
-    "coding_strength": <int 0-30>,
-    "internship_weight": <int 0-20>,
-    "skill_alignment": <int 0-20>
+    "academic_weight": <int 0-25>,
+    "coding_strength": <int 0-25>,
+    "internship_weight": <int 0-15>,
+    "skill_alignment": <int 0-15>,
+    "portfolio_strength": <int 0-20>
   }},
   "probability_score": <int 0-100>,
-  "brutal_summary": "<string — 3-5 sentences of brutal truth>",
+  "brutal_summary": "<string — 4-6 sentences of brutal truth>",
   "skill_gap_analysis": ["<gap1>", "<gap2>", "<gap3>", ...],
   "realistic_timeline": "<string — honest timeline assessment>",
   "risk_level": "<Low|Medium|High>",

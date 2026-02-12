@@ -8,15 +8,24 @@ function InputForm({ onSubmit }) {
     college_tier: '',
     branch: '',
     cgpa: '',
+    skills: '',
     skills_level: '',
     internships: '',
+    experience: '',
     on_leetcode: false,
     contest_rating: '',
     problems_solved: '',
     global_ranking: '',
+    other_platforms: '',
+    achievements: '',
+    certificates: '',
+    research_papers: '',
+    projects: '',
+    open_source_contributions: '',
     target_role: '',
     target_salary: '',
     timeframe: '',
+    additional_details: '',
   });
 
   const handleChange = (e) => {
@@ -47,7 +56,7 @@ function InputForm({ onSubmit }) {
       <div className="container">
         <div className="form-section__header">
           <h2>Career Assessment</h2>
-          <p>Fill in your profile. Every field matters. No shortcuts.</p>
+          <p>Complete your profile. The more detail you provide, the more accurate the analysis.</p>
         </div>
 
         <form className="form" onSubmit={handleSubmit}>
@@ -141,8 +150,20 @@ function InputForm({ onSubmit }) {
             </legend>
 
             <div className="form__grid">
+              <div className="form__group form__group--full">
+                <label htmlFor="skills">Technical Skills</label>
+                <input
+                  type="text"
+                  id="skills"
+                  name="skills"
+                  placeholder="e.g. Python, React, TensorFlow, SQL, Docker"
+                  value={formData.skills}
+                  onChange={handleChange}
+                />
+              </div>
+
               <div className="form__group">
-                <label htmlFor="skills_level">Skills Level</label>
+                <label htmlFor="skills_level">Overall Skills Level</label>
                 <select id="skills_level" name="skills_level" value={formData.skills_level} onChange={handleChange} required>
                   <option value="" disabled>Select level</option>
                   <option value="Beginner">Beginner</option>
@@ -160,10 +181,35 @@ function InputForm({ onSubmit }) {
                   <option value="2+">2+</option>
                 </select>
               </div>
+
+              <div className="form__group form__group--full">
+                <label htmlFor="experience">Work Experience (if any)</label>
+                <textarea
+                  id="experience"
+                  name="experience"
+                  placeholder="e.g. 6 months as Junior Developer at XYZ Corp, worked on backend APIs"
+                  value={formData.experience}
+                  onChange={handleChange}
+                  rows="2"
+                  className="form__textarea"
+                />
+              </div>
             </div>
+          </fieldset>
+
+          {/* ─── Coding Profiles ─── */}
+          <fieldset className="form__fieldset">
+            <legend className="form__legend">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+              Coding Profiles
+            </legend>
 
             {/* LeetCode Toggle */}
-            <div className="form__toggle-group">
+            <div className="form__toggle-group form__toggle-group--first">
               <label className="form__toggle-label">
                 <input
                   type="checkbox"
@@ -216,6 +262,96 @@ function InputForm({ onSubmit }) {
                 </div>
               </div>
             )}
+
+            <div className="form__group form__group--full" style={{ marginTop: '16px' }}>
+              <label htmlFor="other_platforms">Other Coding Platforms</label>
+              <textarea
+                id="other_platforms"
+                name="other_platforms"
+                placeholder="e.g. CodeForces (Rating: 1400), HackerRank (5-star in Python)"
+                value={formData.other_platforms}
+                onChange={handleChange}
+                rows="2"
+                className="form__textarea"
+              />
+            </div>
+          </fieldset>
+
+          {/* ─── Achievements & Portfolio ─── */}
+          <fieldset className="form__fieldset">
+            <legend className="form__legend">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              Achievements & Portfolio
+            </legend>
+
+            <div className="form__grid">
+              <div className="form__group form__group--full">
+                <label htmlFor="achievements">Achievements</label>
+                <textarea
+                  id="achievements"
+                  name="achievements"
+                  placeholder="e.g. Won Smart India Hackathon 2024, finalist at Google Code Jam"
+                  value={formData.achievements}
+                  onChange={handleChange}
+                  rows="2"
+                  className="form__textarea"
+                />
+              </div>
+
+              <div className="form__group form__group--full">
+                <label htmlFor="certificates">Certifications</label>
+                <textarea
+                  id="certificates"
+                  name="certificates"
+                  placeholder="e.g. AWS Certified Solutions Architect, Google TensorFlow Developer Certificate"
+                  value={formData.certificates}
+                  onChange={handleChange}
+                  rows="2"
+                  className="form__textarea"
+                />
+              </div>
+
+              <div className="form__group form__group--full">
+                <label htmlFor="projects">Projects</label>
+                <textarea
+                  id="projects"
+                  name="projects"
+                  placeholder="e.g. Built a real-time chat app with 500+ users, ML-based stock predictor with 80% accuracy"
+                  value={formData.projects}
+                  onChange={handleChange}
+                  rows="2"
+                  className="form__textarea"
+                />
+              </div>
+
+              <div className="form__group form__group--full">
+                <label htmlFor="research_papers">Published Research Papers</label>
+                <textarea
+                  id="research_papers"
+                  name="research_papers"
+                  placeholder="e.g. Paper on NLP-based sentiment analysis published in IEEE conference 2024"
+                  value={formData.research_papers}
+                  onChange={handleChange}
+                  rows="2"
+                  className="form__textarea"
+                />
+              </div>
+
+              <div className="form__group form__group--full">
+                <label htmlFor="open_source_contributions">Open Source Contributions</label>
+                <textarea
+                  id="open_source_contributions"
+                  name="open_source_contributions"
+                  placeholder="e.g. Contributor to TensorFlow (3 merged PRs), maintainer of an npm package with 1k+ downloads"
+                  value={formData.open_source_contributions}
+                  onChange={handleChange}
+                  rows="2"
+                  className="form__textarea"
+                />
+              </div>
+            </div>
           </fieldset>
 
           {/* ─── Career Target ─── */}
@@ -264,6 +400,31 @@ function InputForm({ onSubmit }) {
                   <option value="3-5 years">3–5 Years</option>
                 </select>
               </div>
+            </div>
+          </fieldset>
+
+          {/* ─── Additional Details ─── */}
+          <fieldset className="form__fieldset">
+            <legend className="form__legend">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+              Additional Details
+            </legend>
+
+            <div className="form__group form__group--full">
+              <label htmlFor="additional_details">Anything else we should know?</label>
+              <textarea
+                id="additional_details"
+                name="additional_details"
+                placeholder="e.g. Currently preparing for GATE, relocating to Bangalore, have a strong network in fintech..."
+                value={formData.additional_details}
+                onChange={handleChange}
+                rows="3"
+                className="form__textarea"
+              />
             </div>
           </fieldset>
 

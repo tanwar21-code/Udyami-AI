@@ -63,7 +63,7 @@ function App() {
               <path d="M18 20V4"/>
               <path d="M6 20v-4"/>
             </svg>
-            <span>UDYAMI</span>
+            <span>Udyamī AI</span>
           </div>
           {appState === 'results' && (
             <button className="btn btn--outline" onClick={handleReset} style={{ padding: '8px 20px', fontSize: '0.8125rem' }}>
@@ -107,7 +107,7 @@ function App() {
       {/* Footer */}
       <footer className="app__footer">
         <div className="container">
-          <p>UDYAMI-AI &middot; Built for reality, not reassurance.</p>
+          <p>Udyamī AI &middot; Built for reality, not reassurance.</p>
         </div>
       </footer>
     </div>

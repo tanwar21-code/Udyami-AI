@@ -20,7 +20,8 @@ function ResultsSection({ data, onReset }) {
     (data.csi_breakdown?.academic_weight || 0) +
     (data.csi_breakdown?.coding_strength || 0) +
     (data.csi_breakdown?.internship_weight || 0) +
-    (data.csi_breakdown?.skill_alignment || 0);
+    (data.csi_breakdown?.skill_alignment || 0) +
+    (data.csi_breakdown?.portfolio_strength || 0);
 
   return (
     <section className="results section">
@@ -49,48 +50,60 @@ function ResultsSection({ data, onReset }) {
               <div className="results__bar-item">
                 <div className="results__bar-label">
                   <span>Academic Weight</span>
-                  <span>{data.csi_breakdown?.academic_weight || 0}/30</span>
+                  <span>{data.csi_breakdown?.academic_weight || 0}/25</span>
                 </div>
                 <div className="results__bar-track">
                   <div
                     className="results__bar-fill"
-                    style={{ width: `${((data.csi_breakdown?.academic_weight || 0) / 30) * 100}%` }}
+                    style={{ width: `${((data.csi_breakdown?.academic_weight || 0) / 25) * 100}%` }}
                   ></div>
                 </div>
               </div>
               <div className="results__bar-item">
                 <div className="results__bar-label">
                   <span>Coding Strength</span>
-                  <span>{data.csi_breakdown?.coding_strength || 0}/30</span>
+                  <span>{data.csi_breakdown?.coding_strength || 0}/25</span>
                 </div>
                 <div className="results__bar-track">
                   <div
                     className="results__bar-fill"
-                    style={{ width: `${((data.csi_breakdown?.coding_strength || 0) / 30) * 100}%` }}
+                    style={{ width: `${((data.csi_breakdown?.coding_strength || 0) / 25) * 100}%` }}
                   ></div>
                 </div>
               </div>
               <div className="results__bar-item">
                 <div className="results__bar-label">
-                  <span>Internship Weight</span>
-                  <span>{data.csi_breakdown?.internship_weight || 0}/20</span>
+                  <span>Internship & Experience</span>
+                  <span>{data.csi_breakdown?.internship_weight || 0}/15</span>
                 </div>
                 <div className="results__bar-track">
                   <div
                     className="results__bar-fill"
-                    style={{ width: `${((data.csi_breakdown?.internship_weight || 0) / 20) * 100}%` }}
+                    style={{ width: `${((data.csi_breakdown?.internship_weight || 0) / 15) * 100}%` }}
                   ></div>
                 </div>
               </div>
               <div className="results__bar-item">
                 <div className="results__bar-label">
                   <span>Skill Alignment</span>
-                  <span>{data.csi_breakdown?.skill_alignment || 0}/20</span>
+                  <span>{data.csi_breakdown?.skill_alignment || 0}/15</span>
                 </div>
                 <div className="results__bar-track">
                   <div
                     className="results__bar-fill"
-                    style={{ width: `${((data.csi_breakdown?.skill_alignment || 0) / 20) * 100}%` }}
+                    style={{ width: `${((data.csi_breakdown?.skill_alignment || 0) / 15) * 100}%` }}
+                  ></div>
+                </div>
+              </div>
+              <div className="results__bar-item">
+                <div className="results__bar-label">
+                  <span>Portfolio Strength</span>
+                  <span>{data.csi_breakdown?.portfolio_strength || 0}/20</span>
+                </div>
+                <div className="results__bar-track">
+                  <div
+                    className="results__bar-fill"
+                    style={{ width: `${((data.csi_breakdown?.portfolio_strength || 0) / 20) * 100}%` }}
                   ></div>
                 </div>
               </div>
